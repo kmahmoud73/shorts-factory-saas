@@ -1609,6 +1609,7 @@ footer p {
         <input type="hidden" name="plan" value="Waitlist">
         <input type="hidden" name="niche" value="waitlist-signup">
         <input type="hidden" name="message" value="Joined waitlist — notify when capacity opens">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">
         <input type="email" name="email" required placeholder="your@email.com" style="flex:1;max-width:280px;padding:10px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;outline:none">
         <button type="submit" style="padding:10px 20px;background:var(--accent-gradient);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">Notify Me</button>
       </form>
@@ -1687,6 +1688,8 @@ footer p {
       <p style="margin:-6px 0 18px;padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent,#7c5cff);border-radius:8px;font-size:13px;color:var(--text-secondary);line-height:1.5">💼 Managed channels start at <b style="color:var(--text-primary)">$997/mo</b>. This is a done-for-you service for creators &amp; brands ready to invest in growth.</p>
       <form id="contactForm" onsubmit="submitForm(event)">
         <input type="hidden" name="plan" id="formPlan" value="General">
+        <!-- honeypot: bots fill this; Formspree drops the submission. Hidden from humans. -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">
         <label for="formName">Name</label>
         <input type="text" id="formName" name="name" required placeholder="Your name">
         <label for="formEmail">Email</label>
@@ -1710,8 +1713,8 @@ footer p {
           <option value="$1,000–$3,000/mo">$1,000–$3,000/mo</option>
           <option value="$3,000+/mo">$3,000+/mo</option>
         </select>
-        <label for="formMessage">Message <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
-        <textarea id="formMessage" name="message" placeholder="Tell us about your goals..."></textarea>
+        <label for="formMessage">What are you building &amp; what's your goal?</label>
+        <textarea id="formMessage" name="message" required minlength="25" placeholder="e.g. I run a 12k-sub football channel and want to post daily Shorts without editing them myself. What's your turnaround and pricing?"></textarea>
         <button type="submit" class="form-submit" id="formSubmitBtn">Send Inquiry</button>
       </form>
     </div>
